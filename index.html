@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAST Timetable & Room Finder | BCS-1D</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>FAST Timetable & Room Finder</h1>
+      <p class="subtitle">Karachi Campus • Fall 2026 Schedule & Empty Room Locator</p>
+    </div>
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="classes-view">Timetable</button>
+      <button class="tab-btn" data-tab="rooms-view">Free Rooms</button>
+      <button class="tab-btn" data-tab="saved-view">My Schedule (<span id="saved-count">0</span>)</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- TIMETABLE SEARCH -->
+    <section id="classes-view" class="tab-panel active">
+      <div class="filters-bar">
+        <input type="text" id="search-input" placeholder="Search course, code, teacher, or room (e.g. PF, AB2RoomC)..." />
+        <select id="day-filter">
+          <option value="Monday">Monday</option>
+          <option value="Tuesday">Tuesday</option>
+          <option value="Wednesday">Wednesday</option>
+          <option value="Thursday">Thursday</option>
+          <option value="Friday">Friday</option>
+        </select>
+        <select id="section-filter">
+          <option value="ALL">All Sections</option>
+          <option value="BCS-1D">BCS-1D</option>
+          <option value="BCS-1A">BCS-1A</option>
+          <option value="BCS-1B">BCS-1B</option>
+          <option value="BAI-1A">BAI-1A</option>
+        </select>
+        <select id="block-filter">
+          <option value="ALL">All Buildings</option>
+          <option value="AB1">Academic Block 1 (AB1)</option>
+          <option value="AB2">Academic Block 2 (AB2)</option>
+          <option value="AB1 Labs">AB1 Labs</option>
+          <option value="AB2 Labs">AB2 Labs</option>
+        </select>
+      </div>
+
+      <div id="results-meta" class="meta-bar"></div>
+      <div id="classes-grid" class="cards-grid"></div>
+    </section>
+
+    <!-- FREE ROOM FINDER -->
+    <section id="rooms-view" class="tab-panel">
+      <div class="filters-bar">
+        <select id="free-day">
+          <option value="Monday">Monday</option>
+          <option value="Tuesday">Tuesday</option>
+          <option value="Wednesday">Wednesday</option>
+          <option value="Thursday">Thursday</option>
+          <option value="Friday">Friday</option>
+        </select>
+        <select id="free-slot"></select>
+        <select id="free-block">
+          <option value="ALL">All Blocks</option>
+          <option value="AB1">Academic Block 1 (AB1)</option>
+          <option value="AB2">Academic Block 2 (AB2)</option>
+          <option value="AB1 Labs">AB1 Labs</option>
+          <option value="AB2 Labs">AB2 Labs</option>
+        </select>
+      </div>
+      <div id="free-rooms-grid" class="cards-grid"></div>
+    </section>
+
+    <!-- SAVED PERSONAL SCHEDULE -->
+    <section id="saved-view" class="tab-panel">
+      <div class="saved-header">
+        <h2>My Pinned Timetable</h2>
+        <button id="clear-saved-btn" class="danger-btn">Clear All</button>
+      </div>
+      <div id="clash-warning" class="clash-banner hidden"></div>
+      <div id="saved-grid" class="cards-grid"></div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
